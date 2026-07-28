@@ -1,0 +1,8 @@
+resources:
+  jobs:
+    mi_proyecto_final_job:
+      name: mi_proyecto_final_job
+      tasks:
+        - task_key: run_etl
+          pipeline_task:
+            pipeline_id: ${resources.pipelines.mi_proyecto_final_etl.id}

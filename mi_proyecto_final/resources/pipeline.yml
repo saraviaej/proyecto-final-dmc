@@ -1,0 +1,10 @@
+resources:
+  pipelines:
+    mi_proyecto_final_etl:
+      name: mi_proyecto_final_etl
+      catalog: ${var.catalog}
+      schema: ${var.schema}
+      serverless: true
+      libraries:
+        - glob:
+            include: ../src/transformations/**

@@ -1,0 +1,683 @@
+{
+  "datasets": [
+    {
+      "name": "00f12294",
+      "displayName": "fact_ventas",
+      "config": {
+        "version": "1.1",
+        "source": "proyecto_final.gold.fact_ventas",
+        "dimensions": [
+          {
+            "expr": "source.*"
+          }
+        ],
+        "measures": [
+          {
+            "name": "count",
+            "expr": "COUNT(*)",
+            "comment": "Represents the total number of rows in the dataset. Use this measure to count all",
+            "displayName": "Count"
+          }
+        ]
+      }
+    },
+    {
+      "name": "c66244a4",
+      "displayName": "dim_fecha",
+      "config": {
+        "version": "1.1",
+        "source": "proyecto_final.gold.dim_fecha",
+        "dimensions": [
+          {
+            "expr": "source.*"
+          }
+        ],
+        "measures": [
+          {
+            "name": "count",
+            "expr": "COUNT(*)",
+            "comment": "Represents the total number of rows in the dataset. Use this measure to count all",
+            "displayName": "Count"
+          }
+        ]
+      }
+    },
+    {
+      "name": "725476f6",
+      "displayName": "dim_producto",
+      "config": {
+        "version": "1.1",
+        "source": "proyecto_final.gold.dim_producto",
+        "dimensions": [
+          {
+            "expr": "source.*"
+          }
+        ],
+        "measures": [
+          {
+            "name": "count",
+            "expr": "COUNT(*)",
+            "comment": "Represents the total number of rows in the dataset. Use this measure to count all",
+            "displayName": "Count"
+          }
+        ]
+      }
+    },
+    {
+      "name": "9ea0339b",
+      "displayName": "dim_cliente",
+      "config": {
+        "version": "1.1",
+        "source": "proyecto_final.gold.dim_cliente",
+        "dimensions": [
+          {
+            "expr": "source.*"
+          }
+        ],
+        "measures": [
+          {
+            "name": "count",
+            "expr": "COUNT(*)",
+            "comment": "Represents the total number of rows in the dataset. Use this measure to count all",
+            "displayName": "Count"
+          }
+        ]
+      }
+    }
+  ],
+  "relationshipGraphs": [
+    {
+      "sources": [
+        {
+          "name": "fact_ventas",
+          "datasetName": "00f12294"
+        },
+        {
+          "name": "dim_fecha",
+          "datasetName": "c66244a4"
+        },
+        {
+          "name": "dim_producto",
+          "datasetName": "725476f6"
+        },
+        {
+          "name": "dim_cliente",
+          "datasetName": "9ea0339b"
+        }
+      ],
+      "relationships": [
+        {
+          "name": "dim_fecha_fact_ventas",
+          "from": "dim_fecha",
+          "to": "fact_ventas",
+          "on": "`dim_fecha`.`dia` = `fact_ventas`.`date_key`",
+          "cardinality": "CARDINALITY_ONE_TO_MANY"
+        },
+        {
+          "name": "dim_producto_fact_ventas",
+          "from": "dim_producto",
+          "to": "fact_ventas",
+          "on": "`dim_producto`.`product_id` = `fact_ventas`.`product_key`",
+          "cardinality": "CARDINALITY_ONE_TO_MANY"
+        },
+        {
+          "name": "dim_cliente_fact_ventas",
+          "from": "dim_cliente",
+          "to": "fact_ventas",
+          "on": "`dim_cliente`.`customer_id` = `fact_ventas`.`customer_key`",
+          "cardinality": "CARDINALITY_ONE_TO_MANY"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "name": "76e93614",
+      "displayName": "Dashboard de Ventas",
+      "layout": [
+        {
+          "widget": {
+            "name": "zsd",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "fields": [
+                    {
+                      "name": "sum(fact_ventas__cantidad)",
+                      "expression": "SUM(`fact_ventas`.`cantidad`)"
+                    },
+                    {
+                      "name": "dim_producto__categoria",
+                      "expression": "`dim_producto`.`categoria`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "frame": {
+                "showTitle": true,
+                "showDescription": false,
+                "title": "Proporción de Ventas por Categoria",
+                "headerAlignment": "center"
+              },
+              "widgetType": "pie",
+              "encodings": {
+                "angle": {
+                  "fieldName": "sum(fact_ventas__cantidad)",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "axis": {
+                    "hideTitle": true
+                  },
+                  "format": {
+                    "type": "number-plain",
+                    "abbreviation": "compact",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 2
+                    },
+                    "significantFigures": {
+                      "type": "exact",
+                      "figures": 3
+                    }
+                  }
+                },
+                "color": {
+                  "fieldName": "dim_producto__categoria",
+                  "legend": {
+                    "hide": false,
+                    "hideTitle": true,
+                    "position": "right"
+                  },
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "natural-order"
+                    },
+                    "mappings": [
+                      {
+                        "value": "Tecnologia",
+                        "color": {
+                          "themeColorType": "visualizationColors",
+                          "position": 3
+                        }
+                      },
+                      {
+                        "value": "Hogar",
+                        "color": {
+                          "themeColorType": "visualizationColors",
+                          "position": 8
+                        }
+                      }
+                    ]
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 7,
+            "y": 4,
+            "width": 5,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "bar_segmento",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "fields": [
+                    {
+                      "name": "dim_cliente__segmento",
+                      "expression": "`dim_cliente`.`segmento`"
+                    },
+                    {
+                      "name": "sum(fact_ventas__monto_total)",
+                      "expression": "SUM(`fact_ventas`.`monto_total`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "frame": {
+                "showTitle": true,
+                "title": "Monto Total por Segmento",
+                "headerAlignment": "center"
+              },
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "dim_cliente__segmento",
+                  "axis": {
+                    "hideTitle": false,
+                    "hideLabels": false
+                  },
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(fact_ventas__monto_total)",
+                  "format": {
+                    "type": "number-currency",
+                    "abbreviation": "compact",
+                    "currencyCode": "USD"
+                  },
+                  "axis": {
+                    "hideGrid": false,
+                    "hideLabels": false,
+                    "hideTitle": true
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "dim_cliente__segmento",
+                  "legend": {
+                    "hide": true
+                  },
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "label": {
+                  "show": true,
+                  "text": {
+                    "fieldName": "sum(fact_ventas__monto_total)"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 4,
+            "width": 7,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "line_tendencia",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "fields": [
+                    {
+                      "name": "sum(fact_ventas__cantidad)",
+                      "expression": "SUM(`fact_ventas`.`cantidad`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": "# Ventas efectivas",
+                "headerAlignment": "center"
+              },
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(fact_ventas__cantidad)"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 4,
+            "y": 2,
+            "width": 4,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "11759942",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "fields": [
+                    {
+                      "name": "sum(fact_ventas__monto_total)",
+                      "expression": "SUM(`fact_ventas`.`monto_total`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": "Promedio de Ventas",
+                "headerAlignment": "center"
+              },
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(fact_ventas__monto_total)"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 4,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "total-de-ventas",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "fields": [
+                    {
+                      "name": "sum(fact_ventas__monto_total)",
+                      "expression": "SUM(`fact_ventas`.`monto_total`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "headerAlignment": "center",
+                "title": "# Total de Ventas"
+              },
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(fact_ventas__monto_total)"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 8,
+            "y": 2,
+            "width": 4,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "categoria1",
+            "queries": [
+              {
+                "name": "dashboards/01f18a3892b41b96a6e7f9ae3799e126/datasets/01f18a391b29156a80af1c94225d4368_categoria",
+                "query": {
+                  "datasetName": "725476f6",
+                  "fields": [
+                    {
+                      "name": "categoria",
+                      "expression": "`categoria`"
+                    },
+                    {
+                      "name": "categoria_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": "Categoria"
+              },
+              "widgetType": "filter-single-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "categoria",
+                    "queryName": "dashboards/01f18a3892b41b96a6e7f9ae3799e126/datasets/01f18a391b29156a80af1c94225d4368_categoria"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 1,
+            "width": 4,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "subcategoria",
+            "queries": [
+              {
+                "name": "dashboards/01f18a3892b41b96a6e7f9ae3799e126/datasets/01f18a391b29156a80af1c94225d4368_subcategoria",
+                "query": {
+                  "datasetName": "725476f6",
+                  "fields": [
+                    {
+                      "name": "subcategoria",
+                      "expression": "`subcategoria`"
+                    },
+                    {
+                      "name": "subcategoria_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": "SubCategoria"
+              },
+              "widgetType": "filter-single-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "subcategoria",
+                    "queryName": "dashboards/01f18a3892b41b96a6e7f9ae3799e126/datasets/01f18a391b29156a80af1c94225d4368_subcategoria"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 4,
+            "y": 1,
+            "width": 4,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "3d22da9f",
+            "queries": [
+              {
+                "name": "dashboards/01f18a3892b41b96a6e7f9ae3799e126/datasets/01f18a391b29156a80af1c94225d4368_nombre_producto",
+                "query": {
+                  "datasetName": "725476f6",
+                  "fields": [
+                    {
+                      "name": "nombre_producto",
+                      "expression": "`nombre_producto`"
+                    },
+                    {
+                      "name": "nombre_producto_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": "Producto"
+              },
+              "widgetType": "filter-single-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "nombre_producto",
+                    "queryName": "dashboards/01f18a3892b41b96a6e7f9ae3799e126/datasets/01f18a391b29156a80af1c94225d4368_nombre_producto"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 8,
+            "y": 1,
+            "width": 4,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "fad43d4c",
+            "multilineTextboxSpec": {
+              "lines": [
+                "<span style=\"text-align:center;display:block\"><span style=\"font-size: 24px;color: #077A9D;\">**DASHBOARD DE VENTAS - PROYECTO FINAL DMC**</span></span>"
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 12,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "4bf10770",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "fields": [
+                    {
+                      "name": "dim_producto__categoria",
+                      "expression": "`dim_producto`.`categoria`"
+                    },
+                    {
+                      "name": "dim_producto__nombre_producto",
+                      "expression": "`dim_producto`.`nombre_producto`"
+                    },
+                    {
+                      "name": "fact_ventas__cantidad",
+                      "expression": "`fact_ventas`.`cantidad`"
+                    },
+                    {
+                      "name": "fact_ventas__precio_unitario",
+                      "expression": "`fact_ventas`.`precio_unitario`"
+                    },
+                    {
+                      "name": "fact_ventas__monto_total",
+                      "expression": "`fact_ventas`.`monto_total`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "dim_producto__categoria",
+                    "displayName": "Categoria"
+                  },
+                  {
+                    "fieldName": "dim_producto__nombre_producto",
+                    "displayName": "Producto"
+                  },
+                  {
+                    "fieldName": "fact_ventas__cantidad",
+                    "displayName": "Cantidad"
+                  },
+                  {
+                    "fieldName": "fact_ventas__precio_unitario",
+                    "displayName": "Precio Unitario"
+                  },
+                  {
+                    "fieldName": "fact_ventas__monto_total",
+                    "displayName": "Total"
+                  }
+                ]
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 9,
+            "width": 12,
+            "height": 6
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    }
+  ],
+  "uiSettings": {
+    "theme": {
+      "widgetHeaderAlignment": "ALIGNMENT_UNSPECIFIED"
+    },
+    "applyModeEnabled": false
+  }
+}
